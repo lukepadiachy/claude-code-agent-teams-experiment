@@ -1,0 +1,92 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-weight: var(--font-medium);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Sizes */
+.btn-sm {
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+}
+
+.btn-md {
+    font-size: var(--text-base);
+    padding: var(--space-3) var(--space-6);
+}
+
+.btn-lg {
+    font-size: var(--text-lg);
+    padding: var(--space-4) var(--space-8);
+}
+
+/* Primary Variant */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+}
+
+.btn-primary:active:not(:disabled) {
+    background-color: var(--color-primary-dark);
+    transform: translateY(0);
+}
+
+/* Secondary Variant */
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-bg-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-secondary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.4);
+}
+
+.btn-secondary:active:not(:disabled) {
+    background-color: var(--color-secondary-dark);
+    transform: translateY(0);
+}
+
+/* Ghost Variant */
+.btn-ghost {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border: 2px solid var(--color-bg-tertiary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    color: var(--color-text-primary);
+    border-color: var(--color-secondary);
+    background-color: var(--color-bg-hover);
+}
+
+.btn-ghost:active:not(:disabled) {
+    background-color: var(--color-bg-tertiary);
+}
+
+/* Focus state */
+.btn:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}

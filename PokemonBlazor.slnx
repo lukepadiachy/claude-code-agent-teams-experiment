@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PokemonBlazor.Api/PokemonBlazor.Api.csproj" />
+  <Project Path="PokemonBlazor.Client/PokemonBlazor.Client.csproj" />
+  <Project Path="PokemonBlazor.Services/PokemonBlazor.Services.csproj" />
+  <Project Path="PokemonBlazor.Shared/PokemonBlazor.Shared.csproj" />
+</Solution>

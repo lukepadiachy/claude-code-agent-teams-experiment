@@ -1,0 +1,120 @@
+/**
+ * Design System - CSS Custom Properties
+ * Pokémon Blazor WebAssembly App
+ * Dark Mode Theme
+ */
+
+:root {
+    /* ========== Primary Brand Colors ========== */
+    --color-primary: #ff6b6b;           /* Pokéball red */
+    --color-primary-light: #ff8787;
+    --color-primary-dark: #e85555;
+
+    --color-secondary: #4ecdc4;         /* Teal accent */
+    --color-secondary-light: #6eddd6;
+    --color-secondary-dark: #3cb8b0;
+
+    /* ========== Background Colors ========== */
+    --color-bg-primary: #0f0f1e;        /* Deep space blue-black */
+    --color-bg-secondary: #1a1a2e;      /* Card background */
+    --color-bg-tertiary: #252541;       /* Elevated surfaces */
+    --color-bg-hover: #2d2d4a;          /* Hover states */
+
+    /* ========== Text Colors ========== */
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #b0b0c8;
+    --color-text-muted: #7a7a9c;
+
+    /* ========== Pokémon Type Colors ========== */
+    --type-normal: #a8a878;
+    --type-fire: #f08030;
+    --type-water: #6890f0;
+    --type-electric: #f8d030;
+    --type-grass: #78c850;
+    --type-ice: #98d8d8;
+    --type-fighting: #c03028;
+    --type-poison: #a040a0;
+    --type-ground: #e0c068;
+    --type-flying: #a890f0;
+    --type-psychic: #f85888;
+    --type-bug: #a8b820;
+    --type-rock: #b8a038;
+    --type-ghost: #705898;
+    --type-dragon: #7038f8;
+    --type-dark: #705848;
+    --type-steel: #b8b8d0;
+    --type-fairy: #ee99ac;
+
+    /* ========== Shadows & Effects ========== */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(78, 205, 196, 0.3);
+
+    /* ========== Transitions ========== */
+    --transition-fast: 150ms ease-in-out;
+    --transition-base: 250ms ease-in-out;
+    --transition-slow: 400ms ease-in-out;
+
+    /* ========== Typography ========== */
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'Fira Code', 'Consolas', 'Monaco', monospace;
+
+    /* Font Sizes (Fluid Typography) */
+    --text-xs: clamp(0.75rem, 1vw, 0.875rem);
+    --text-sm: clamp(0.875rem, 1.2vw, 1rem);
+    --text-base: clamp(1rem, 1.5vw, 1.125rem);
+    --text-lg: clamp(1.125rem, 2vw, 1.5rem);
+    --text-xl: clamp(1.5rem, 2.5vw, 2rem);
+    --text-2xl: clamp(2rem, 3vw, 3rem);
+    --text-3xl: clamp(3rem, 4vw, 4rem);
+
+    /* Font Weights */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    /* ========== Spacing ========== */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-24: 96px;
+
+    /* ========== Border Radius ========== */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+
+    /* ========== Breakpoints (for JavaScript) ========== */
+    --breakpoint-mobile: 640px;
+    --breakpoint-tablet: 1024px;
+    --breakpoint-desktop: 1440px;
+
+    /* ========== Layout ========== */
+    --container-max-width: 1400px;
+    --grid-gap: 24px;
+    --grid-gap-mobile: 16px;
+}
+
+/* ========== Reduced Motion ========== */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-fast: 0.01ms;
+        --transition-base: 0.01ms;
+        --transition-slow: 0.01ms;
+    }
+
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

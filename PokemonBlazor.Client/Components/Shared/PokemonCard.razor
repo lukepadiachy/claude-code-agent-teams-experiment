@@ -1,0 +1,99 @@
+@using PokemonBlazor.Shared.Models
+
+<div class="pokemon-card @AdditionalClass" @onclick="HandleClick">
+    <div class="pokemon-card-image">
+        @if (Pokemon.Sprites.FrontDefault != null)
+        {
+            <img src="@Pokemon.Sprites.FrontDefault"
+                 alt="@Pokemon.Name"
+                 loading="lazy"
+                 decoding="async" />
+        }
+        else
+        {
+            <div class="pokemon-card-placeholder">?</div>
+        }
+    </div>
+
+    <div class="pokemon-card-content">
+        <div class="pokemon-card-header">
+            <span class="pokemon-number">#@Pokemon.Id.ToString("D3")</span>
+            <h3 class="pokemon-name">@Pokemon.Name</h3>
+        </div>
+
+        <div class="pokemon-types">
+            @foreach (var type in Pokemon.Types.OrderBy(t => t.Slot))
+            {
+                <TypeBadge TypeName="@type.Name" />
+            }
+        </div>
+
+        @if (ShowStats)
+        {
+            <div class="pokemon-stats-preview">
+                <div class="stat-preview">
+                    <span class="stat-label">HP</span>
+                    <div class="stat-bar-mini">
+                        <div class="stat-bar-fill" style="width: @GetStatPercentage(Pokemon.Stats.HP)%"></div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ShowActions)
+        {
+            <div class="pokemon-card-actions">
+                @if (OnAddToTeam.HasDelegate)
+                {
+                    <button class="action-btn" @onclick="HandleAddToTeam" @onclick:stopPropagation="true" title="Add to team">
+                        <span>+</span>
+                    </button>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public Pokemon Pokemon { get; set; } = new();
+
+    [Parameter]
+    public bool ShowStats { get; set; } = true;
+
+    [Parameter]
+    public bool ShowActions { get; set; } = false;
+
+    [Parameter]
+    public string Class { get; set; } = "";
+
+    [Parameter]
+    public EventCallback<Pokemon> OnClick { get; set; }
+
+    [Parameter]
+    public EventCallback<Pokemon> OnAddToTeam { get; set; }
+
+    private string AdditionalClass => string.IsNullOrEmpty(Class) ? "" : Class;
+
+    private async Task HandleClick()
+    {
+        if (OnClick.HasDelegate)
+        {
+            await OnClick.InvokeAsync(Pokemon);
+        }
+    }
+
+    private async Task HandleAddToTeam(MouseEventArgs e)
+    {
+        if (OnAddToTeam.HasDelegate)
+        {
+            await OnAddToTeam.InvokeAsync(Pokemon);
+        }
+    }
+
+    private double GetStatPercentage(int statValue)
+    {
+        // Max stat value is typically 255, but we'll use 150 for better visualization
+        return Math.Min((statValue / 150.0) * 100, 100);
+    }
+}

@@ -1,0 +1,45 @@
+<button class="btn @VariantClass @SizeClass @AdditionalClass"
+        type="@Type"
+        disabled="@Disabled"
+        @onclick="OnClick">
+    @ChildContent
+</button>
+
+@code {
+    [Parameter]
+    public string Variant { get; set; } = "primary"; // primary, secondary, ghost
+
+    [Parameter]
+    public string Size { get; set; } = "md"; // sm, md, lg
+
+    [Parameter]
+    public string Type { get; set; } = "button";
+
+    [Parameter]
+    public bool Disabled { get; set; } = false;
+
+    [Parameter]
+    public string Class { get; set; } = "";
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    private string VariantClass => Variant switch
+    {
+        "secondary" => "btn-secondary",
+        "ghost" => "btn-ghost",
+        _ => "btn-primary"
+    };
+
+    private string SizeClass => Size switch
+    {
+        "sm" => "btn-sm",
+        "lg" => "btn-lg",
+        _ => "btn-md"
+    };
+
+    private string AdditionalClass => string.IsNullOrEmpty(Class) ? "" : Class;
+}

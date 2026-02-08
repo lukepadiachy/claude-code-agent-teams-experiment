@@ -1,0 +1,19 @@
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--color-bg-primary);
+}
+
+.main-content {
+    flex: 1;
+    padding-top: 80px; /* Space for fixed nav */
+    padding-bottom: var(--space-12);
+}
+
+@media (max-width: 640px) {
+    .main-content {
+        padding-top: 70px;
+        padding-bottom: var(--space-8);
+    }
+}

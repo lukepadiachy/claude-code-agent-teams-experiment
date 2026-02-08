@@ -1,0 +1,150 @@
+@page "/browse"
+@using PokemonBlazor.Services
+@inject IPokemonService PokemonService
+
+<PageTitle>Browse Pokémon</PageTitle>
+
+<div class="browse-page">
+    <div class="browse-header">
+        <h1>Explore All Pokémon</h1>
+        <p>Discover over 1000 Pokémon from all generations</p>
+    </div>
+
+    <div class="browse-content">
+        @if (_isLoading && !_pokemonList.Any())
+        {
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+                <p>Loading Pokémon...</p>
+            </div>
+        }
+        else if (_error != null)
+        {
+            <div class="error-container">
+                <p class="error-message">⚠️ @_error</p>
+                <Button Variant="primary" OnClick="LoadPokemon">
+                    Try Again
+                </Button>
+            </div>
+        }
+        else if (_pokemonList.Any())
+        {
+            <div class="pokemon-grid">
+                @foreach (var pokemon in _pokemonList)
+                {
+                    <PokemonCard Pokemon="@pokemon"
+                                ShowStats="true"
+                                ShowActions="false"
+                                OnClick="HandlePokemonClick" />
+                }
+            </div>
+
+            @if (_hasMore)
+            {
+                <div class="load-more-container">
+                    <Button Variant="secondary"
+                            Size="lg"
+                            OnClick="LoadMorePokemon"
+                            Disabled="_isLoading">
+                        @(_isLoading ? "Loading..." : "Load More")
+                    </Button>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <p>No Pokémon found</p>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
+
+    private List<Pokemon> _pokemonList = new();
+    private bool _isLoading = false;
+    private string? _error = null;
+    private int _currentOffset = 0;
+    private const int PageSize = 20;
+    private bool _hasMore = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPokemon();
+    }
+
+    private async Task LoadPokemon()
+    {
+        _isLoading = true;
+        _error = null;
+        _currentOffset = 0;
+        _pokemonList.Clear();
+
+        try
+        {
+            var result = await PokemonService.GetRangeAsync(_currentOffset, PageSize);
+
+            if (result.IsSuccess && result.Data != null)
+            {
+                _pokemonList = result.Data.ToList();
+                _currentOffset += PageSize;
+                _hasMore = _pokemonList.Count == PageSize;
+            }
+            else
+            {
+                _error = result.ErrorMessage ?? "Failed to load Pokémon";
+            }
+        }
+        catch (Exception ex)
+        {
+            _error = $"An error occurred: {ex.Message}";
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private async Task LoadMorePokemon()
+    {
+        if (_isLoading || !_hasMore) return;
+
+        _isLoading = true;
+        _error = null;
+
+        try
+        {
+            var result = await PokemonService.GetRangeAsync(_currentOffset, PageSize);
+
+            if (result.IsSuccess && result.Data != null)
+            {
+                var newPokemon = result.Data.ToList();
+                _pokemonList.AddRange(newPokemon);
+                _currentOffset += PageSize;
+                _hasMore = newPokemon.Count == PageSize;
+            }
+            else
+            {
+                _error = result.ErrorMessage ?? "Failed to load more Pokémon";
+            }
+        }
+        catch (Exception ex)
+        {
+            _error = $"An error occurred: {ex.Message}";
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private void HandlePokemonClick(Pokemon pokemon)
+    {
+        // Navigate to detail page (to be implemented)
+        // For now, we could show a modal or navigate to a detail route
+        Console.WriteLine($"Clicked on {pokemon.Name}");
+    }
+}

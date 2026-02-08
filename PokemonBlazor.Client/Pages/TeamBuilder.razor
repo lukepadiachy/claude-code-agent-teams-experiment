@@ -1,0 +1,148 @@
+@page "/team-builder"
+
+<PageTitle>Team Builder</PageTitle>
+
+<div class="team-builder-page">
+    <div class="team-builder-header">
+        <h1>Build Your Dream Team</h1>
+        <p>Create and manage your perfect Pokémon team</p>
+    </div>
+
+    <div class="team-builder-content">
+        <div class="team-section">
+            <div class="team-header">
+                <h2>My Team (@_team.Count/6)</h2>
+                @if (_team.Count > 0)
+                {
+                    <Button Variant="ghost" Size="sm" OnClick="ClearTeam">
+                        Clear All
+                    </Button>
+                }
+            </div>
+
+            <div class="team-grid">
+                @for (int i = 0; i < 6; i++)
+                {
+                    var slotIndex = i;
+                    <div class="team-slot @(slotIndex < _team.Count ? "filled" : "empty")">
+                        @if (slotIndex < _team.Count)
+                        {
+                            var pokemon = _team[slotIndex];
+                            <div class="team-slot-content">
+                                <button class="remove-btn" @onclick="() => RemovePokemon(slotIndex)" title="Remove">
+                                    ×
+                                </button>
+                                <div class="team-pokemon-image">
+                                    @if (pokemon.Sprites.FrontDefault != null)
+                                    {
+                                        <img src="@pokemon.Sprites.FrontDefault"
+                                             alt="@pokemon.Name"
+                                             loading="lazy" />
+                                    }
+                                </div>
+                                <div class="team-pokemon-info">
+                                    <span class="team-pokemon-number">#@pokemon.Id.ToString("D3")</span>
+                                    <h4 class="team-pokemon-name">@pokemon.Name</h4>
+                                    <div class="team-pokemon-types">
+                                        @foreach (var type in pokemon.Types.OrderBy(t => t.Slot))
+                                        {
+                                            <TypeBadge TypeName="@type.Name" />
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="team-slot-empty">
+                                <div class="empty-icon">+</div>
+                                <p>Empty Slot</p>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (_team.Count > 0)
+        {
+            <div class="team-analysis">
+                <h3>Team Analysis</h3>
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h4>Type Coverage</h4>
+                        <div class="type-list">
+                            @foreach (var type in GetTeamTypes())
+                            {
+                                <TypeBadge TypeName="@type" />
+                            }
+                        </div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h4>Team Stats</h4>
+                        <div class="team-stats">
+                            <div class="stat-row">
+                                <span>Average HP:</span>
+                                <span>@GetAverageStat("HP")</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Average Attack:</span>
+                                <span>@GetAverageStat("Attack")</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Average Defense:</span>
+                                <span>@GetAverageStat("Defense")</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="team-actions">
+            <p class="team-hint">💡 Visit the <a href="/browse">Browse page</a> to add Pokémon to your team</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Pokemon> _team = new();
+
+    private void RemovePokemon(int index)
+    {
+        if (index >= 0 && index < _team.Count)
+        {
+            _team.RemoveAt(index);
+        }
+    }
+
+    private void ClearTeam()
+    {
+        _team.Clear();
+    }
+
+    private List<string> GetTeamTypes()
+    {
+        return _team
+            .SelectMany(p => p.Types.Select(t => t.Name))
+            .Distinct()
+            .OrderBy(t => t)
+            .ToList();
+    }
+
+    private int GetAverageStat(string statName)
+    {
+        if (_team.Count == 0) return 0;
+
+        var total = statName switch
+        {
+            "HP" => _team.Sum(p => p.Stats.HP),
+            "Attack" => _team.Sum(p => p.Stats.Attack),
+            "Defense" => _team.Sum(p => p.Stats.Defense),
+            _ => 0
+        };
+
+        return total / _team.Count;
+    }
+}

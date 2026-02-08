@@ -1,0 +1,65 @@
+@page "/pokemon"
+@using PokemonBlazor.Services
+@using PokemonBlazor.Shared.Models
+@inject IPokemonService PokemonService
+
+<h3>Pokémon List</h3>
+
+@if (isLoading)
+{
+    <p><em>Loading Pokémon...</em></p>
+}
+else if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+else if (pokemonList.Count > 0)
+{
+    <div class="row">
+        @foreach (var pokemon in pokemonList)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    @if (!string.IsNullOrEmpty(pokemon.Sprites.FrontDefault))
+                    {
+                        <img src="@pokemon.Sprites.FrontDefault" class="card-img-top" alt="@pokemon.Name" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">#@pokemon.Id @pokemon.Name</h5>
+                        <p class="card-text">
+                            <strong>Types:</strong> @string.Join(", ", pokemon.Types.Select(t => t.Name))<br />
+                            <strong>Total Stats:</strong> @pokemon.Stats.Total<br />
+                            <strong>Height:</strong> @pokemon.HeightInMeters.ToString("F1")m<br />
+                            <strong>Weight:</strong> @pokemon.WeightInKilograms.ToString("F1")kg
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private List<Pokemon> pokemonList = new();
+    private bool isLoading = true;
+    private string errorMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+
+        // Load first 12 Pokémon as a demo
+        var result = await PokemonService.GetRangeAsync(0, 12);
+
+        if (result.IsSuccess && result.Data != null)
+        {
+            pokemonList = result.Data;
+        }
+        else
+        {
+            errorMessage = result.ErrorMessage;
+        }
+
+        isLoading = false;
+    }
+}

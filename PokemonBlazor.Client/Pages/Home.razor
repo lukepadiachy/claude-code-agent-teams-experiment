@@ -1,0 +1,82 @@
+@page "/"
+
+<PageTitle>Pokédex - Explore & Build Your Dream Team</PageTitle>
+
+<div class="landing-page">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content animate-fadeInUp">
+            <div class="hero-icon animate-pulse">⚡</div>
+            <h1 class="hero-title">
+                Catch 'Em All in Style
+            </h1>
+            <p class="hero-subtitle">
+                Explore over 1000 Pokémon, build your dream team, and master type advantages
+            </p>
+            <div class="hero-actions">
+                <Button Variant="primary" Size="lg" OnClick="NavigateToBrowse">
+                    Explore Pokémon →
+                </Button>
+                <Button Variant="ghost" Size="lg" OnClick="NavigateToTeamBuilder">
+                    Build Team
+                </Button>
+            </div>
+        </div>
+
+        <!-- Floating decorative elements -->
+        <div class="hero-decoration">
+            <div class="floating-circle circle-1"></div>
+            <div class="floating-circle circle-2"></div>
+            <div class="floating-circle circle-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card animate-fadeInUp stagger-1">
+                <div class="feature-icon">📚</div>
+                <h3>Browse 1000+ Pokémon</h3>
+                <p>Explore the complete Pokédex with detailed stats, types, and abilities</p>
+            </div>
+
+            <div class="feature-card animate-fadeInUp stagger-2">
+                <div class="feature-icon">⚔️</div>
+                <h3>Team Builder</h3>
+                <p>Create your perfect team and analyze type coverage and weaknesses</p>
+            </div>
+
+            <div class="feature-card animate-fadeInUp stagger-3">
+                <div class="feature-icon">🎯</div>
+                <h3>Type Advantages</h3>
+                <p>Master the battle system with real-time type effectiveness calculations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content animate-fadeInUp">
+            <h2>Ready to Start Your Journey?</h2>
+            <p>Discover your favorite Pokémon and build the ultimate team</p>
+            <Button Variant="primary" Size="lg" OnClick="NavigateToBrowse">
+                Get Started
+            </Button>
+        </div>
+    </section>
+</div>
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
+
+    private void NavigateToBrowse()
+    {
+        Navigation.NavigateTo("/browse");
+    }
+
+    private void NavigateToTeamBuilder()
+    {
+        Navigation.NavigateTo("/team-builder");
+    }
+}

@@ -1,0 +1,35 @@
+<nav class="navbar">
+    <div class="navbar-container">
+        <NavLink href="" class="navbar-brand" Match="NavLinkMatch.All">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">Pokédex</span>
+        </NavLink>
+
+        <button class="navbar-toggle" @onclick="ToggleNavMenu" aria-label="Toggle navigation">
+            <span class="navbar-toggle-icon"></span>
+        </button>
+
+        <div class="@NavMenuClass">
+            <NavLink href="" class="nav-link" Match="NavLinkMatch.All">
+                Home
+            </NavLink>
+            <NavLink href="browse" class="nav-link">
+                Browse
+            </NavLink>
+            <NavLink href="team-builder" class="nav-link">
+                Team Builder
+            </NavLink>
+        </div>
+    </div>
+</nav>
+
+@code {
+    private bool _isNavMenuExpanded = false;
+
+    private string NavMenuClass => _isNavMenuExpanded ? "navbar-menu expanded" : "navbar-menu";
+
+    private void ToggleNavMenu()
+    {
+        _isNavMenuExpanded = !_isNavMenuExpanded;
+    }
+}

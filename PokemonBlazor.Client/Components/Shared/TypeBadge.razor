@@ -1,0 +1,8 @@
+<span class="type-badge type-@TypeName.ToLower()" title="@TypeName type">
+    @TypeName
+</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public string TypeName { get; set; } = string.Empty;
+}
